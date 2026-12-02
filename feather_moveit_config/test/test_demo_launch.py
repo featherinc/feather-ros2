@@ -55,22 +55,20 @@ class TestDemo(unittest.TestCase):
             rclpy.spin_once(self.node, timeout_sec=0.1)
         self.fail(f"{what} after {timeout:.0f} s")
 
-    def test_each_group_plans_and_executes_a_goal(self):
+    def test_each_group_plans_and_executes_a_goal(self, proc_info):
         node = self.node
         controllers = ["joint_state_broadcaster", *[f"{group}_controller" for group in GROUPS]]
+        # The spawner exits 0 once it has activated every controller. Asked only then: on Humble with Fast DDS, the
+        # controller manager aborts ("failed to send response") when a second client calls it while the spawner does.
+        proc_info.assertWaitForShutdown(process="spawner", timeout=120)
+        self.assertEqual(proc_info["spawner"].returncode, 0, "the spawner failed")
         lister = node.create_client(ListControllers, "/controller_manager/list_controllers")
-        states = {}
-
-        def active():
-            if not lister.wait_for_service(timeout_sec=1.0):
-                return False
-            future = lister.call_async(ListControllers.Request())
-            rclpy.spin_until_future_complete(node, future, timeout_sec=5.0)
-            if future.result() is not None:
-                states.update({c.name: c.state for c in future.result().controller})
-            return all(states.get(name) == "active" for name in controllers)
-
-        self.wait(active, 120.0, f"controllers not all active: {states}")
+        self.assertTrue(lister.wait_for_service(timeout_sec=10.0), "no /controller_manager/list_controllers")
+        future = lister.call_async(ListControllers.Request())
+        rclpy.spin_until_future_complete(node, future, timeout_sec=10.0)
+        self.assertIsNotNone(future.result(), "no answer from /controller_manager/list_controllers")
+        states = {c.name: c.state for c in future.result().controller}
+        self.assertTrue(all(states.get(name) == "active" for name in controllers), f"controllers not all active: {states}")
 
         urdf = []
         node.create_subscription(String, "/robot_description", lambda m: urdf.append(m.data),
