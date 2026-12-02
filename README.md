@@ -60,7 +60,7 @@ RViz opens with the robot and a MotionPlanning panel (give it a few seconds). In
 **RViz closes at once with "Unable to create the rendering window"?** That is RViz on a Wayland desktop. Run it
 through X11 instead: `export QT_QPA_PLATFORM=xcb` (add it to `~/.bashrc` to keep it), then launch again.
 
-**Controllers fail to load ("already loaded"), RViz crashes, or the test says the controllers never came up?**
+**Controllers fail to load ("already loaded") or RViz crashes?**
 Another computer on your network is running ROS on the same ROS domain, and the two demos are mixing. Pick a domain
 no one else uses, in every terminal (add it to `~/.bashrc` to keep it): `export ROS_DOMAIN_ID=17` (any number
 0-101).

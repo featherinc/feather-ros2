@@ -10,7 +10,9 @@ install(FILES .setup_assistant DESTINATION share/${PROJECT_NAME})
 if(BUILD_TESTING)
   find_package(launch_testing_ament_cmake REQUIRED)
   # The demo on the mock: controllers up, a planned and executed goal per arm reaches /joint_states.
-  add_launch_test(test/test_demo_launch.py TIMEOUT 300)
+  add_launch_test(test/test_demo_launch.py TARGET test_demo_launch TIMEOUT 300)
+  # Its own ROS domain isolates the test from other ROS machines on the LAN.
+  set_tests_properties(test_demo_launch PROPERTIES ENVIRONMENT "ROS_DOMAIN_ID=87")
 endif()
 
 ament_package()
