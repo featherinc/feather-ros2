@@ -31,11 +31,15 @@ small so collision checking and MoveIt's start-up stay fast:
 The deviation is the symmetric Hausdorff distance, estimated from 50000 points sampled on each surface.
 
 `feather_moveit_config` pads the robot by 6 mm (`default_robot_padding` in its `config/joint_limits.yaml`), the
-arm links' largest deviation. Treat it as a margin against objects in the scene, not a bound: MoveIt pads a mesh by
-moving each vertex that far out from the mesh's centre, and the simplified meshes are surfaces, not closed solids, so
-a padded mesh need not contain its part. Self-collision checks use the unpadded meshes and the computed collision
-matrix. Two arm links can therefore overlap by up to the sum of their deviations before a contact is reported. The arm
-links are not hulled because they are not convex enough: their hulls would refuse close two-arm work.
+arm links' largest deviation. The padding applies only against objects in the scene, and even there it is a margin,
+not a bound: MoveIt pads a mesh by moving each vertex that far out from the mesh's centre, and the simplified meshes
+are surfaces, not closed solids, so a padded mesh need not contain its part.
+
+**No padding applies between arm links.** MoveIt checks self-collision on the unpadded meshes and the computed
+collision matrix, so two arm links (of one arm, or one from each arm) can overlap by up to the sum of their deviations
+below before self-collision reports it: about 11 mm in the worst case on this robot. On a robot, the SDK also refuses
+arm motions that come within its margin of the torso or the base; nothing checks one arm against the other at run
+time. The arm links are not hulled because they are not convex enough: their hulls would refuse close two-arm work.
 
 | Mesh | Collision shape | Visual triangles | Collision triangles | Largest deviation (mm) |
 |---|---|---|---|---|
