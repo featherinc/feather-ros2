@@ -2,7 +2,7 @@
 # feather_description
 
 The Feather robot (v0.6.0) as a URDF: `urdf/feather.urdf.xacro`, its meshes named by
-`package://feather_description/meshes/...`. The root link is `world`.
+`package://feather_description/meshes/...`. The root link is `base_footprint`.
 
 ```bash
 ros2 launch feather_description view_robot.launch.py   # RViz, each joint on a slider
@@ -23,9 +23,10 @@ and MoveIt's start-up stay fast. Each strays from its visual surface, inward or 
 merge.
 
 `feather_moveit_config` pads the robot by 6 mm (`default_robot_padding` in its `config/joint_limits.yaml`), the
-arm links' largest deviation, so the arms' collision shapes hold the arms against objects in the scene. MoveIt has one
-padding for every link, so the base and column can still be optimistic by up to about 9 mm more; self-collision
-checks use the unpadded meshes and the computed collision matrix.
+arm links' largest deviation. Treat it as a margin against objects in the scene, not a bound: MoveIt pads a mesh by
+moving each vertex that far out from the mesh's centre, and these simplified meshes are surfaces, not closed solids,
+so a padded mesh need not contain its part. Self-collision checks use the unpadded meshes and the computed collision
+matrix.
 
 | Mesh | Visual triangles | Collision triangles | Largest deviation (mm) |
 |---|---|---|---|

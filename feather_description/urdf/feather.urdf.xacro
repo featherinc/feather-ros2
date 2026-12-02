@@ -3,7 +3,7 @@
   <material name="silver">
     <color rgba="0.700 0.700 0.700 1.000" />
   </material>
-  <link name="world" />
+  <link name="base_footprint" />
   <link name="base_link">
     <inertial>
       <origin xyz="-0.00044491861790649424 0.09184363955849519 0.17086769202273996" rpy="0 0 0" />
@@ -646,7 +646,7 @@
   </link>
   <joint name="world_to_base" type="fixed">
     <origin xyz="0 0 0" rpy="0 0 1.570796326794897" />
-    <parent link="world" />
+    <parent link="base_footprint" />
     <child link="base_link" />
   </joint>
   <joint name="BwC" type="revolute">

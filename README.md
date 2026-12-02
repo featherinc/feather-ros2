@@ -75,6 +75,9 @@ gripper each.
 
 - Each hand is the end effector of its arm. Link names come from the CAD model and name the part, not the joint that
   moves it, so each hand mounts on the last arm link, after the wrist roll `Wr`.
+- The model's root link is `base_footprint`, the robot's forward-facing body frame on the floor (as REP-120 names
+  it), with `base_link` above it; a live robot publishes `odom -> base_footprint -> base_link`, so the same frames work
+  in simulation and on the robot.
 - The wheels and the gripper fingers are in the model but not planned for.
 - The simulation runs one trajectory controller per arm, one for the torso and one for the head. A plan for `arms` or
   `whole_body` runs through several of them at once.
