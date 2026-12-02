@@ -109,12 +109,19 @@ ros2 launch feather_moveit_config setup_assistant.launch.py
 far each strays from the real part, and the safety margin MoveIt adds, are in
 [feather_description's README](feather_description/README.md).
 
-**Seeing it from another computer.** Both computers need the same ROS domain and middleware. Add to `~/.bashrc` on
-each:
+**Seeing it from another computer.** Set up and build this repository on both computers (Setup above), on the same
+network. Both need the same ROS domain and middleware. Add to `~/.bashrc` on each, then open new terminals:
 
 ```bash
 export ROS_DOMAIN_ID=42                     # any number 0-101, the same on both
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+```
+
+Then run MoveIt without a window on one computer and RViz alone on the other:
+
+```bash
+ros2 launch feather_moveit_config demo.launch.py use_rviz:=false      # the first computer
+ros2 launch feather_moveit_config moveit_rviz.launch.py               # the second
 ```
 
 ## Layout
