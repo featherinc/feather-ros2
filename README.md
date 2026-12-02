@@ -24,7 +24,7 @@ Then build this repository in a workspace. The commands are for bash; in zsh, us
 source /opt/ros/humble/setup.bash              # your ROS: humble or jazzy
 
 mkdir -p ~/feather_ws/src
-git clone <this repository's URL> ~/feather_ws/src/feather_ros2    # or copy this folder there
+git clone https://github.com/featherinc/feather-ros2.git ~/feather_ws/src/feather_ros2
 
 cd ~/feather_ws
 rosdep install --from-paths src --ignore-src -y     # installs MoveIt, ros2_control, ...
@@ -101,7 +101,7 @@ gripper each.
 **Editing the MoveIt config** in MoveIt Setup Assistant:
 
 ```bash
-sudo apt install ros-$ROS_DISTRO-moveit-setup-assistant
+sudo apt install ros-humble-moveit-setup-assistant   # your ROS: humble or jazzy
 ros2 launch feather_moveit_config setup_assistant.launch.py
 ```
 
