@@ -95,7 +95,7 @@ gripper each.
 |---|---|---|
 | `use_rviz` | `true` | `false` runs MoveIt without a window |
 | `use_sim_time` | `false` | `true` under a simulator that publishes `/clock` |
-| `ros2_control_hardware_type` | `mock_components` | `isaac` for Isaac Sim (needs `topic_based_ros2_control`: `ros-humble-topic-based-ros2-control` on Humble, built from source on Jazzy; not tested here) |
+| `ros2_control_hardware_type` | `mock_components` | `isaac` for Isaac Sim: **untested**; needs your own Isaac Sim scene publishing `/isaac_joint_states` with the URDF's joint names, and `topic_based_ros2_control` (`ros-humble-topic-based-ros2-control` on Humble, built from source on Jazzy); see [feather_moveit_config's README](feather_moveit_config/README.md) |
 
 **MoveIt or RViz alone**, next to your own simulator's controllers: `move_group.launch.py` and
 `moveit_rviz.launch.py` in `feather_moveit_config`.

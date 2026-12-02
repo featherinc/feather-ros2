@@ -12,10 +12,13 @@ ros2 launch feather_moveit_config demo.launch.py ros2_control_hardware_type:=isa
 ```
 
 `demo.launch.py` starts robot_state_publisher, ros2_control's controller manager, one spawner for the joint state
-broadcaster and every controller below, move_group (`move_group.launch.py`) and RViz (`moveit_rviz.launch.py`). With
-`ros2_control_hardware_type:=isaac` the joints go through `topic_based_ros2_control` on `/isaac_joint_commands` and
-`/isaac_joint_states`; install it first (`ros-humble-topic-based-ros2-control` on Humble; Jazzy has no package of it,
-so build it from source).
+broadcaster and every controller below, move_group (`move_group.launch.py`) and RViz (`moveit_rviz.launch.py`).
+
+**Isaac Sim is untested.** `ros2_control_hardware_type:=isaac` sends the joint commands on `/isaac_joint_commands` and
+reads the joints from `/isaac_joint_states`, through `topic_based_ros2_control`. You provide the Isaac Sim scene: the
+robot in it must publish `/isaac_joint_states` (`sensor_msgs/JointState`, with the URDF's joint names) and follow
+`/isaac_joint_commands`. Install `topic_based_ros2_control` first: `ros-humble-topic-based-ros2-control` on Humble; on
+Jazzy there is no package, so build it from source.
 
 ## Planning groups
 
