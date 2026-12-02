@@ -18,12 +18,19 @@ if colcon test --packages-select feather_moveit_config --event-handlers console_
 else
     echo "FAIL launch test: $(colcon test-result | tail -1)"; fail=1
 fi
-log=$out/view_$distro.log
+# A launch under Xvfb, stopped with SIGINT by the check itself: what it logged up to then is $before_stop, so a process
+# that dies on the stop (RViz loses its X server first) isn't counted, whatever the distro's launch prints.
+start() { log=$1; shift; timeout -s INT 300 xvfb-run -a ros2 launch "$@" > "$log" 2>&1 & launch=$!; }
+until_ready() {  # PATTERN SECONDS: wait for the pattern in the log, then 3 s more for a crash right after it
+    for _ in $(seq "$2"); do grep -q "$1" "$log" && break; sleep 1; done; sleep 3
+}
+stop() { before_stop=$(cat "$log"); kill -INT "$launch"; wait "$launch" || true; }
+
+start "$out/view_$distro.log" feather_description view_robot.launch.py
 # The sliders publish /joint_states once they have the model.
-timeout -s INT 40 xvfb-run -a ros2 launch feather_description view_robot.launch.py > "$log" 2>&1 &
 joints=$(timeout 30 ros2 topic echo --once /joint_states --field name 2>/dev/null || true)
-wait
-before_stop=$(sed -n "1,/sending signal 'SIGINT'/p" "$log")
+until_ready "rviz2\]: OpenGl version" 30
+stop
 if echo "$before_stop" | grep -q "process has died"; then
     echo "FAIL view_robot: $(echo "$before_stop" | grep -m1 'process has died' | cut -c1-200)"; fail=1
 elif echo "$joints" | grep -q "SpL" && echo "$before_stop" | grep -q "rviz2\]: OpenGl version"; then
@@ -31,13 +38,13 @@ elif echo "$joints" | grep -q "SpL" && echo "$before_stop" | grep -q "rviz2\]: O
 else
     echo "FAIL view_robot: no /joint_states from the sliders, or RViz never drew"; fail=1
 fi
-log=$out/rviz_$distro.log
-timeout -s INT 60 xvfb-run -a ros2 launch feather_moveit_config demo.launch.py > "$log" 2>&1 || true
-# RViz is up when its MotionPlanning panel connects to move_group; it may only die once the launch's SIGINT has come
-# (Xvfb closes first, so RViz then exits with an X11 error).
-before_stop=$(sed -n "1,/sending signal 'SIGINT'/p" "$log")
-if echo "$before_stop" | grep -q "process has died.*rviz2"; then
-    echo "FAIL rviz: $(echo "$before_stop" | grep -m1 'process has died.*rviz2' | cut -c1-200)"; fail=1
+
+# RViz is up when its MotionPlanning panel connects to move_group.
+start "$out/rviz_$distro.log" feather_moveit_config demo.launch.py
+until_ready "rviz2.*Ready to take commands for planning group" 60
+stop
+if echo "$before_stop" | grep -q "process has died"; then
+    echo "FAIL rviz: $(echo "$before_stop" | grep -m1 'process has died' | cut -c1-200)"; fail=1
 elif echo "$before_stop" | grep -q "rviz2.*Ready to take commands for planning group"; then
     echo "ok   rviz under Xvfb: the MotionPlanning panel connected to move_group"
 else
