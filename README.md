@@ -1,113 +1,148 @@
-# Feather robot for ROS 2: description and MoveIt
+# Feather robot for ROS 2
 
-The Feather robot (hardware version 0.6.0) as two ROS 2 packages, for simulation and motion planning without a robot:
+The Feather robot (hardware version 0.6.0) for simulation and motion planning, no robot needed:
 
-| Package | What it holds |
-|---|---|
-| [`feather_description`](feather_description/) | The URDF and its meshes |
-| [`feather_moveit_config`](feather_moveit_config/) | The MoveIt 2 configuration and a demo that runs MoveIt and RViz on simulated controllers |
+- **`feather_description`**: the robot model (URDF and meshes).
+- **`feather_moveit_config`**: MoveIt 2 for it, with a demo that plans and moves the robot in RViz.
 
-Made for **ROS 2 Humble** (Ubuntu 22.04); also tested on **ROS 2 Jazzy** (Ubuntu 24.04).
+Works on **ROS 2 Humble** (Ubuntu 22.04) and **ROS 2 Jazzy** (Ubuntu 24.04).
 
-## Quick start
+## Setup (once)
 
-You need ROS 2 Humble or Jazzy (`ros-humble-desktop`, or `ros-base` plus `ros-humble-rviz2`), the build tools
-(`ros-dev-tools`) and rosdep initialised once (`sudo rosdep init && rosdep update`).
+You need ROS 2 installed ([Humble](https://docs.ros.org/en/humble/Installation.html) or
+[Jazzy](https://docs.ros.org/en/jazzy/Installation.html), the `desktop` variant) and its build tools:
 
 ```bash
-source /opt/ros/humble/setup.bash          # or jazzy, in every new terminal (or add it to ~/.bashrc)
+sudo apt install ros-dev-tools
+sudo rosdep init && rosdep update
+```
 
-# 1. A colcon workspace with this repository in it
-mkdir -p ~/feather_ws/src && cd ~/feather_ws/src
-git clone <this repository> feather_ros2
+Then build this repository in a workspace. The commands are for bash; in zsh, use `setup.zsh` wherever they say
+`setup.bash`.
 
-# 2. Dependencies (MoveIt, ros2_control and its controllers, xacro, ...), as both package.xml files list them
+```bash
+source /opt/ros/humble/setup.bash              # your ROS: humble or jazzy
+
+mkdir -p ~/feather_ws/src
+git clone <this repository's URL> ~/feather_ws/src/feather_ros2    # or copy this folder there
+
 cd ~/feather_ws
-rosdep install --from-paths src --ignore-src -y
+rosdep install --from-paths src --ignore-src -y     # installs MoveIt, ros2_control, ...
+colcon build
+```
 
-# 3. Build, then run MoveIt + RViz on simulated controllers
-colcon build && source install/setup.bash
+## Try it
+
+In each new terminal, first:
+
+```bash
+source ~/feather_ws/install/setup.bash
+```
+
+**See the robot.** A slider window moves each joint:
+
+```bash
+ros2 launch feather_description view_robot.launch.py
+```
+
+**Plan and move it with MoveIt:**
+
+```bash
 ros2 launch feather_moveit_config demo.launch.py
 ```
 
-Give it a few seconds to load; then in RViz pick a planning group in the MotionPlanning panel, drag the goal marker,
-then **Plan** and **Execute**. The
-simulated controllers follow the trajectory exactly, so the robot model moves to the goal.
+RViz opens with the robot and a MotionPlanning panel (give it a few seconds). In the panel's **Planning** tab:
+
+1. Choose a **Planning Group**, for example `left_arm`.
+2. Drag the colored marker at the hand to a new pose, or pick a **Goal State** such as `home`.
+3. Press **Plan**, then **Execute**. The simulated robot moves to the goal.
+
+**RViz closes at once with "Unable to create the rendering window"?** That is RViz on a Wayland desktop. Run it
+through X11 instead: `export QT_QPA_PLATFORM=xcb` (add it to `~/.bashrc` to keep it), then launch again.
 
 ## The robot
 
-A mobile base (three swerve wheels), a vertical torso lift, a two-axis neck, and two 7-joint arms, each with a
-parallel gripper.
+A mobile base with three swerve wheels, a torso that lifts, a two-axis neck, and two 7-joint arms with a parallel
+gripper each.
 
 | Planning group | Joints |
 |---|---|
-| `left_arm`, `right_arm` | `Sp` shoulder pitch, `Sr` shoulder roll, `Sw` shoulder yaw, `Ep` elbow, `Ww` wrist yaw, `Wp` wrist pitch, `Wr` wrist roll (suffix `L` / `R`) |
-| `torso` | `TvC`: the lift, prismatic, 0.6 m of travel |
+| `left_arm`, `right_arm` | `Sp` shoulder pitch, `Sr` shoulder roll, `Sw` shoulder yaw, `Ep` elbow, `Ww` wrist yaw, `Wp` wrist pitch, `Wr` wrist roll; `L` or `R` at the end |
+| `torso` | `TvC`, the lift: 0.6 m of travel |
 | `head` | `NwC` neck yaw, `NpC` neck pitch |
-| `arms` | both arms |
+| `arms` | both arms together |
 | `whole_body` | both arms, the torso and the head |
 
-Each hand is an end effector of its arm. Link names come from the CAD model and name the part, not the joint that moves
-it (the `_1` suffixes are CAD's), so each hand mounts on the last arm link, after the wrist roll `Wr`. The wheel joints and the gripper fingers are in the URDF but not planned for.
+- Each hand is the end effector of its arm. Link names come from the CAD model and name the part, not the joint that
+  moves it, so each hand mounts on the last arm link, after the wrist roll `Wr`.
+- The wheels and the gripper fingers are in the model but not planned for.
+- The simulation runs one trajectory controller per arm, one for the torso and one for the head. A plan for `arms` or
+  `whole_body` runs through several of them at once.
 
-The simulated hardware runs one trajectory controller per arm, one for the torso and one for the head; a plan for
-`arms` or `whole_body` is executed through several of them at once.
+## More
 
-## ROS environment
+**Launch options.** `ros2 launch feather_moveit_config demo.launch.py --show-args` lists them:
 
-For the simulation on one machine, the defaults work and nothing is needed. To see its topics from another machine,
-both must use the same ROS domain and middleware. Add to `~/.bashrc` on each machine:
+| Option | Default | |
+|---|---|---|
+| `use_rviz` | `true` | `false` runs MoveIt without a window |
+| `use_sim_time` | `false` | `true` under a simulator that publishes `/clock` |
+| `ros2_control_hardware_type` | `mock_components` | `isaac` for Isaac Sim (needs `topic_based_ros2_control`: `ros-humble-topic-based-ros2-control` on Humble, built from source on Jazzy; not tested here) |
+
+**MoveIt or RViz alone**, next to your own simulator's controllers: `move_group.launch.py` and
+`moveit_rviz.launch.py` in `feather_moveit_config`.
+
+**The model in your own tools:** `feather_description/urdf/feather.urdf.xacro` is the robot alone, meshes as
+`package://feather_description/...` paths.
+
+**Editing the MoveIt config** in MoveIt Setup Assistant:
 
 ```bash
-source /opt/ros/humble/setup.bash          # or jazzy
-export ROS_DOMAIN_ID=42                     # any of 0-101; the same on every machine that should see each other
+sudo apt install ros-$ROS_DISTRO-moveit-setup-assistant
+ros2 launch feather_moveit_config setup_assistant.launch.py
+```
+
+**Collision shapes.** MoveIt checks collisions against simplified meshes (`feather_description/meshes/collision`). How
+far each strays from the real part, and the safety margin MoveIt adds, are in
+[feather_description's README](feather_description/README.md).
+
+**Seeing it from another computer.** Both computers need the same ROS domain and middleware. Add to `~/.bashrc` on
+each:
+
+```bash
+export ROS_DOMAIN_ID=42                     # any number 0-101, the same on both
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 ```
 
-## Using it in your own setup
-
-- **Just look at the model:** `ros2 launch feather_description view_robot.launch.py` shows the robot in RViz with a
-  slider per joint.
-- **Launch arguments** of `demo.launch.py`: `use_rviz` (default `true`), `use_sim_time` (default `false`, set it
-  under a simulator) and `ros2_control_hardware_type`: `mock_components` (the default) or `isaac` for Isaac Sim, as
-  MoveIt's Panda example does. `ros2 launch feather_moveit_config demo.launch.py --show-args` lists them. `isaac` needs
-  `topic_based_ros2_control`: from apt on Humble (`ros-humble-topic-based-ros2-control`), built from source on Jazzy.
-  Only `mock_components` is tested here.
-- **Pieces on their own:** `move_group.launch.py` and `moveit_rviz.launch.py` start MoveIt and RViz alone, for use
-  next to your own simulator's controllers.
-- **Your own tools:** `feather_description/urdf/feather.urdf.xacro` is the robot alone (no ros2_control), with
-  meshes as `package://` paths, for anything that reads URDF.
-- **Editing the MoveIt config:** it is in MoveIt Setup Assistant's layout, so after
-  `sudo apt install ros-$ROS_DISTRO-moveit-setup-assistant`,
-  `ros2 launch feather_moveit_config setup_assistant.launch.py` opens it.
-
 ## Layout
 
-Both packages follow common ROS 2 conventions: `feather_moveit_config` is laid out as MoveIt Setup Assistant writes
-it (as in MoveIt's `panda_moveit_config`), and `feather_description` as a robot description package such as
-Universal Robots' `ur_description`.
+The packages follow common ROS 2 conventions: `feather_moveit_config` is laid out as MoveIt Setup Assistant writes it
+(like MoveIt's `panda_moveit_config`), `feather_description` like Universal Robots' `ur_description`.
 
 ```
 feather_description/
-  urdf/feather.urdf.xacro        the robot
-  meshes/visual/                 the CAD meshes, for display
-  meshes/collision/              simplified copies for collision checking (deviation per mesh in its README)
-  launch/view_robot.launch.py    the model in RViz with joint sliders
-  rviz/view_robot.rviz
+  urdf/feather.urdf.xacro          the robot
+  meshes/visual/                   the CAD meshes, for display
+  meshes/collision/                simplified copies, for collision checking
+  launch/view_robot.launch.py      the model in RViz with joint sliders
 feather_moveit_config/
-  config/                        SRDF, kinematics, joint limits, controllers, ros2_control, RViz layout
-  launch/demo.launch.py          MoveIt + RViz on simulated controllers, every node written out
-  launch/move_group.launch.py    MoveIt alone
-  launch/moveit_rviz.launch.py   RViz with the MotionPlanning panel
-  launch/setup_assistant.launch.py  opens the config in MoveIt Setup Assistant
-  test/test_demo_launch.py       starts the demo, plans and executes a goal per arm
+  config/                          SRDF, kinematics, limits, controllers, ros2_control, RViz layout
+  launch/demo.launch.py            MoveIt + RViz on simulated controllers
+  launch/move_group.launch.py      MoveIt alone
+  launch/moveit_rviz.launch.py     RViz with the MotionPlanning panel
+  launch/setup_assistant.launch.py MoveIt Setup Assistant
+  test/test_demo_launch.py         plans and executes a goal for each arm, the torso and the head
 ```
 
-## Testing
+## Tests
 
-`colcon test --packages-select feather_moveit_config` starts the demo headless and plans and executes a goal for each
-arm. `./test.sh` runs the build, that test and the demo with RViz (under Xvfb) in clean official Humble and Jazzy
-images (Docker needed; logs in `test/out/`).
+```bash
+colcon test --packages-select feather_moveit_config && colcon test-result --verbose
+```
+
+starts the demo without a window and plans and executes a goal for each arm, the torso and the head. `./test.sh`
+runs the build, that test and the demo with RViz in clean official Humble and Jazzy Docker images (logs in
+`test/out/`).
 
 ## Terms
 

@@ -42,8 +42,10 @@ def generate_launch_description():
     )
     spawner = Node(
         package="controller_manager", executable="spawner", output="screen",
-        arguments=[*names, "--controller-manager", "/controller_manager",
-                   "--controller-manager-timeout", "60"],
+        # The controllers' parameters through the spawner too: newer controller managers (Lyrical) no longer hand
+        # their own parameters to the controllers they load.
+        arguments=[*names, "--controller-manager", "/controller_manager", "--controller-manager-timeout", "60",
+                   "--param-file", str(SHARE / "config" / "ros2_controllers.yaml")],
     )
     launch_args = {"ros2_control_hardware_type": hardware, "use_sim_time": use_sim_time}.items()
     return LaunchDescription([

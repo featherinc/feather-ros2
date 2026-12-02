@@ -1,7 +1,7 @@
 # The exported packages on an official ROS image: ros:<distro>-ros-base, plus what their package.xml files name
 # (rosdep, as a user installs them) and the check's own tools (colcon, Xvfb). The build context is the exported repo.
 # Built with a network; the checks run without one.
-ARG DISTRO=jazzy
+ARG DISTRO=humble
 FROM ros:${DISTRO}-ros-base
 ARG DISTRO
 COPY feather_description /deps/src/feather_description

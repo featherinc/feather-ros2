@@ -18,8 +18,14 @@ Joint position limits in the URDF are the robot's; its velocity and effort value
 
 `meshes/visual/` holds the CAD meshes as they are, for display. `meshes/collision/` holds each one simplified to at
 most 10000 triangles (vertices merged within a small cube, which keeps concave parts concave), so collision checking
-and MoveIt's start-up stay fast. How far each collision surface strays from its visual one (the symmetric Hausdorff
-distance, estimated from 50000 points sampled on each surface):
+and MoveIt's start-up stay fast. Each strays from its visual surface, inward or outward, by up to the deviation below
+(the symmetric Hausdorff distance, estimated from 50000 points sampled on each surface), and thin walls of a part can
+merge.
+
+`feather_moveit_config` pads the robot by 6 mm (`default_robot_padding` in its `config/joint_limits.yaml`), the
+arm links' largest deviation, so the arms' collision shapes hold the arms against objects in the scene. MoveIt has one
+padding for every link, so the base and column can still be optimistic by up to about 9 mm more; self-collision
+checks use the unpadded meshes and the computed collision matrix.
 
 | Mesh | Visual triangles | Collision triangles | Largest deviation (mm) |
 |---|---|---|---|

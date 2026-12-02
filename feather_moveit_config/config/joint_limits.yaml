@@ -1,6 +1,7 @@
 # Generated from the Feather robot model, hardware v0.6.0.
 default_velocity_scaling_factor: 0.1
 default_acceleration_scaling_factor: 0.1
+default_robot_padding: 0.006
 joint_limits:
   SpL:
     has_velocity_limits: true

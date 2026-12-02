@@ -6,7 +6,7 @@ moveit_setup_assistant_config:
   srdf:
     relative_path: config/feather.srdf
   package_settings:
-    author_name: Feather Robotics
+    author_name: Aaron Rhim
     author_email: aaron@feather.dev
   control_xacro:
     command:
