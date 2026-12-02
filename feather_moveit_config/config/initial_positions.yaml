@@ -1,0 +1,29 @@
+# Generated from the Feather robot model, hardware v0.6.0.
+initial_positions:
+  SpL: 0.0
+  SrL: 0.0
+  SwL: 0.0
+  EpL: 0.0
+  WwL: 0.0
+  WpL: 0.0
+  WrL: 0.0
+  SpR: 0.0
+  SrR: 0.0
+  SwR: 0.0
+  EpR: 0.0
+  WwR: 0.0
+  WpR: 0.0
+  WrR: 0.0
+  TvC: -0.0262
+  NpC: 0.0
+  NwC: 0.0
+  BwC: 0.0
+  BwR: 0.0
+  BwL: 0.0
+  BpC: 0.0
+  BpL: 0.0
+  BpR: 0.0
+  LGvL: 0.0
+  LGvR: 0.0
+  RGvL: 0.0
+  RGvR: 0.0

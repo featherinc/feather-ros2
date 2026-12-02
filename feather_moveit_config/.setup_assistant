@@ -1,0 +1,17 @@
+# Generated from the Feather robot model, hardware v0.6.0.
+moveit_setup_assistant_config:
+  urdf:
+    package: feather_description
+    relative_path: urdf/feather.urdf.xacro
+  srdf:
+    relative_path: config/feather.srdf
+  package_settings:
+    author_name: Feather Robotics
+    author_email: aaron@feather.dev
+  control_xacro:
+    command:
+      - position
+      - velocity
+    state:
+      - position
+      - velocity

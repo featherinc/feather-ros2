@@ -1,0 +1,89 @@
+# Generated from the Feather robot model, hardware v0.6.0.
+default_velocity_scaling_factor: 0.1
+default_acceleration_scaling_factor: 0.1
+joint_limits:
+  SpL:
+    has_velocity_limits: true
+    max_velocity: 0.7
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  SrL:
+    has_velocity_limits: true
+    max_velocity: 0.7
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  SwL:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  EpL:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  WwL:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  WpL:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  WrL:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  SpR:
+    has_velocity_limits: true
+    max_velocity: 0.7
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  SrR:
+    has_velocity_limits: true
+    max_velocity: 0.7
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  SwR:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  EpR:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  WwR:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  WpR:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  WrR:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 30.0
+  NpC:
+    has_velocity_limits: true
+    max_velocity: 10.47
+    has_acceleration_limits: true
+    max_acceleration: 10.0
+  NwC:
+    has_velocity_limits: true
+    max_velocity: 10.47
+    has_acceleration_limits: true
+    max_acceleration: 10.0
+  TvC:
+    has_velocity_limits: true
+    max_velocity: 0.1489875
+    has_acceleration_limits: true
+    max_acceleration: 0.19964325

@@ -1,0 +1,80 @@
+# Generated from the Feather robot model, hardware v0.6.0.
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    torso_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    head_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+left_arm_controller:
+  ros__parameters:
+    joints:
+      - SpL
+      - SrL
+      - SwL
+      - EpL
+      - WwL
+      - WpL
+      - WrL
+    command_interfaces: [position, velocity]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 0.5
+      stopped_velocity_tolerance: 0.0
+      SpL: {goal: 0.03}
+      SrL: {goal: 0.03}
+      SwL: {goal: 0.03}
+      EpL: {goal: 0.03}
+      WwL: {goal: 0.03}
+      WpL: {goal: 0.03}
+      WrL: {goal: 0.03}
+right_arm_controller:
+  ros__parameters:
+    joints:
+      - SpR
+      - SrR
+      - SwR
+      - EpR
+      - WwR
+      - WpR
+      - WrR
+    command_interfaces: [position, velocity]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 0.5
+      stopped_velocity_tolerance: 0.0
+      SpR: {goal: 0.03}
+      SrR: {goal: 0.03}
+      SwR: {goal: 0.03}
+      EpR: {goal: 0.03}
+      WwR: {goal: 0.03}
+      WpR: {goal: 0.03}
+      WrR: {goal: 0.03}
+torso_controller:
+  ros__parameters:
+    joints:
+      - TvC
+    command_interfaces: [position, velocity]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 0.5
+      stopped_velocity_tolerance: 0.0
+      TvC: {goal: 0.005}
+head_controller:
+  ros__parameters:
+    joints:
+      - NpC
+      - NwC
+    command_interfaces: [position, velocity]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 0.5
+      stopped_velocity_tolerance: 0.0
+      NpC: {goal: 0.03}
+      NwC: {goal: 0.03}

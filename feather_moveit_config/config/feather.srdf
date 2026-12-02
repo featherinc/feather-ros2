@@ -1,0 +1,326 @@
+<?xml version="1.0"?>
+<!-- Generated from the Feather robot model, hardware v0.6.0. -->
+<robot name="feather">
+  <group name="left_arm">
+    <chain base_link="left_arm_base_link_1" tip_link="left_wrist_pitch_link_1" />
+  </group>
+  <group name="right_arm">
+    <chain base_link="right_arm_base_link_1" tip_link="right_wrist_pitch_link_1" />
+  </group>
+  <group name="arms">
+    <group name="left_arm" />
+    <group name="right_arm" />
+  </group>
+  <group name="torso">
+    <joint name="TvC" />
+  </group>
+  <group name="head">
+    <joint name="NpC" />
+    <joint name="NwC" />
+  </group>
+  <group name="whole_body">
+    <group name="left_arm" />
+    <group name="right_arm" />
+    <group name="torso" />
+    <group name="head" />
+  </group>
+  <group name="left_hand">
+    <link name="left_gripper_tip_L_link_1" />
+    <link name="left_gripper_tip_R_link_1" />
+  </group>
+  <group name="right_hand">
+    <link name="right_gripper_tip_L_link_1" />
+    <link name="right_gripper_tip_R_link_1" />
+  </group>
+  <group_state name="home" group="left_arm">
+    <joint name="SpL" value="0.0" />
+    <joint name="SrL" value="0.0" />
+    <joint name="SwL" value="0.0" />
+    <joint name="EpL" value="0.0" />
+    <joint name="WwL" value="0.0" />
+    <joint name="WpL" value="0.0" />
+    <joint name="WrL" value="0.0" />
+  </group_state>
+  <group_state name="home" group="right_arm">
+    <joint name="SpR" value="0.0" />
+    <joint name="SrR" value="0.0" />
+    <joint name="SwR" value="0.0" />
+    <joint name="EpR" value="0.0" />
+    <joint name="WwR" value="0.0" />
+    <joint name="WpR" value="0.0" />
+    <joint name="WrR" value="0.0" />
+  </group_state>
+  <group_state name="home" group="arms">
+    <joint name="SpL" value="0.0" />
+    <joint name="SrL" value="0.0" />
+    <joint name="SwL" value="0.0" />
+    <joint name="EpL" value="0.0" />
+    <joint name="WwL" value="0.0" />
+    <joint name="WpL" value="0.0" />
+    <joint name="WrL" value="0.0" />
+    <joint name="SpR" value="0.0" />
+    <joint name="SrR" value="0.0" />
+    <joint name="SwR" value="0.0" />
+    <joint name="EpR" value="0.0" />
+    <joint name="WwR" value="0.0" />
+    <joint name="WpR" value="0.0" />
+    <joint name="WrR" value="0.0" />
+  </group_state>
+  <group_state name="home" group="torso">
+    <joint name="TvC" value="-0.0262" />
+  </group_state>
+  <group_state name="home" group="head">
+    <joint name="NpC" value="0.0" />
+    <joint name="NwC" value="0.0" />
+  </group_state>
+  <group_state name="home" group="whole_body">
+    <joint name="SpL" value="0.0" />
+    <joint name="SrL" value="0.0" />
+    <joint name="SwL" value="0.0" />
+    <joint name="EpL" value="0.0" />
+    <joint name="WwL" value="0.0" />
+    <joint name="WpL" value="0.0" />
+    <joint name="WrL" value="0.0" />
+    <joint name="SpR" value="0.0" />
+    <joint name="SrR" value="0.0" />
+    <joint name="SwR" value="0.0" />
+    <joint name="EpR" value="0.0" />
+    <joint name="WwR" value="0.0" />
+    <joint name="WpR" value="0.0" />
+    <joint name="WrR" value="0.0" />
+    <joint name="TvC" value="-0.0262" />
+    <joint name="NpC" value="0.0" />
+    <joint name="NwC" value="0.0" />
+  </group_state>
+  <end_effector name="left_hand" parent_link="left_wrist_pitch_link_1" group="left_hand" parent_group="left_arm" />
+  <end_effector name="right_hand" parent_link="right_wrist_pitch_link_1" group="right_hand" parent_group="right_arm" />
+  <disable_collisions link1="base_link" link2="column_inner_link_1" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="head_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="left_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="left_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="left_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="neck_base_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="neck_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="steering_link_center_1" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="steering_link_left_1" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="steering_link_right_1" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="base_link" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="column_outer_link_1" reason="Adjacent" />
+  <disable_collisions link1="column_inner_link_1" link2="head_link_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="left_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="left_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="neck_base_link_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="neck_link_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="column_inner_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="head_link_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="left_arm_base_link_1" reason="Adjacent" />
+  <disable_collisions link1="column_outer_link_1" link2="left_shoulder_pitch_link_1" reason="Default" />
+  <disable_collisions link1="column_outer_link_1" link2="left_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="neck_base_link_1" reason="Adjacent" />
+  <disable_collisions link1="column_outer_link_1" link2="neck_link_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="right_arm_base_link_1" reason="Adjacent" />
+  <disable_collisions link1="column_outer_link_1" link2="right_shoulder_pitch_link_1" reason="Default" />
+  <disable_collisions link1="column_outer_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="column_outer_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="left_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="neck_base_link_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="neck_link_1" reason="Adjacent" />
+  <disable_collisions link1="head_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="head_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="left_elbow_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="left_shoulder_pitch_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_arm_base_link_1" link2="left_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="neck_base_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="neck_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="right_elbow_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="right_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="left_arm_base_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="left_forearm_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_elbow_link_1" link2="left_gripper_tip_L_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="left_gripper_tip_R_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="left_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="left_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="left_upper_arm_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_elbow_link_1" link2="left_wrist_pitch_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="left_wrist_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="left_elbow_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="left_forearm_link_1" link2="left_wrist_yaw_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_forearm_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="left_forearm_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="left_gripper_tip_L_link_1" link2="left_gripper_tip_R_link_1" reason="User" />
+  <disable_collisions link1="left_gripper_tip_L_link_1" link2="left_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="left_gripper_tip_L_link_1" link2="left_wrist_pitch_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_gripper_tip_L_link_1" link2="left_wrist_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_gripper_tip_R_link_1" link2="left_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="left_gripper_tip_R_link_1" link2="left_wrist_pitch_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_gripper_tip_R_link_1" link2="left_wrist_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="left_shoulder_yaw_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="left_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="neck_base_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="neck_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="right_elbow_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="right_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_pitch_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="left_upper_arm_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="neck_base_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="right_elbow_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="right_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="left_shoulder_yaw_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="left_wrist_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="left_upper_arm_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="left_wrist_pitch_link_1" link2="left_wrist_yaw_link_1" reason="Adjacent" />
+  <disable_collisions link1="left_wrist_yaw_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="left_wrist_yaw_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="neck_link_1" reason="Adjacent" />
+  <disable_collisions link1="neck_base_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="neck_base_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="neck_link_1" link2="right_arm_base_link_1" reason="Never" />
+  <disable_collisions link1="neck_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="neck_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="neck_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="neck_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="neck_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="neck_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="neck_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="right_arm_base_link_1" link2="right_elbow_link_1" reason="Never" />
+  <disable_collisions link1="right_arm_base_link_1" link2="right_shoulder_pitch_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_arm_base_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="right_arm_base_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="right_arm_base_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="right_arm_base_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="right_arm_base_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="right_arm_base_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="right_arm_base_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="right_forearm_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_elbow_link_1" link2="right_gripper_tip_L_link_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="right_gripper_tip_R_link_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="right_shoulder_pitch_link_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="right_shoulder_yaw_link_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="right_upper_arm_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_elbow_link_1" link2="right_wrist_pitch_link_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="right_wrist_yaw_link_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="right_elbow_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="right_forearm_link_1" link2="right_wrist_yaw_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_forearm_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="right_forearm_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="right_gripper_tip_L_link_1" link2="right_gripper_tip_R_link_1" reason="User" />
+  <disable_collisions link1="right_gripper_tip_L_link_1" link2="right_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="right_gripper_tip_L_link_1" link2="right_wrist_pitch_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_gripper_tip_L_link_1" link2="right_wrist_yaw_link_1" reason="Never" />
+  <disable_collisions link1="right_gripper_tip_R_link_1" link2="right_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="right_gripper_tip_R_link_1" link2="right_wrist_pitch_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_gripper_tip_R_link_1" link2="right_wrist_yaw_link_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_pitch_link_1" link2="right_shoulder_yaw_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_shoulder_pitch_link_1" link2="right_upper_arm_link_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_pitch_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_pitch_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_pitch_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_pitch_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_pitch_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_pitch_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_yaw_link_1" link2="right_upper_arm_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_shoulder_yaw_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_yaw_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_yaw_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_yaw_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_yaw_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="right_shoulder_yaw_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="right_upper_arm_link_1" link2="right_wrist_yaw_link_1" reason="Never" />
+  <disable_collisions link1="right_upper_arm_link_1" link2="steering_link_center_1" reason="Never" />
+  <disable_collisions link1="right_upper_arm_link_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="right_upper_arm_link_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="right_upper_arm_link_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="right_upper_arm_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="right_upper_arm_link_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="right_wrist_pitch_link_1" link2="right_wrist_yaw_link_1" reason="Adjacent" />
+  <disable_collisions link1="right_wrist_yaw_link_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="steering_link_center_1" link2="steering_link_left_1" reason="Never" />
+  <disable_collisions link1="steering_link_center_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="steering_link_center_1" link2="wheel_link_center_1" reason="Adjacent" />
+  <disable_collisions link1="steering_link_center_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="steering_link_center_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="steering_link_left_1" link2="steering_link_right_1" reason="Never" />
+  <disable_collisions link1="steering_link_left_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="steering_link_left_1" link2="wheel_link_left_1" reason="Adjacent" />
+  <disable_collisions link1="steering_link_left_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="steering_link_right_1" link2="wheel_link_center_1" reason="Never" />
+  <disable_collisions link1="steering_link_right_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="steering_link_right_1" link2="wheel_link_right_1" reason="Adjacent" />
+  <disable_collisions link1="wheel_link_center_1" link2="wheel_link_left_1" reason="Never" />
+  <disable_collisions link1="wheel_link_center_1" link2="wheel_link_right_1" reason="Never" />
+  <disable_collisions link1="wheel_link_left_1" link2="wheel_link_right_1" reason="Never" />
+</robot>
