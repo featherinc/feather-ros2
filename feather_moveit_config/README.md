@@ -2,7 +2,7 @@
 # feather_moveit_config
 
 MoveIt for the Feather robot (v0.6.0), in MoveIt Setup Assistant's layout: `ros2 launch feather_moveit_config
-setup_assistant.launch.py` opens it for editing, after `sudo apt install ros-$ROS_DISTRO-moveit-setup-assistant`
+setup_assistant.launch.py` opens it for editing, after `sudo apt install ros-<distro>-moveit-setup-assistant` (`humble` or `jazzy`)
 (rosdep doesn't install it: nothing here needs it to run).
 
 ```bash
