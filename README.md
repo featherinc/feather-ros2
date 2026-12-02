@@ -159,6 +159,6 @@ starts the demo without a window and plans and executes a goal for each arm, the
 runs the build, that test, `view_robot.launch.py` and the demo with RViz in clean official Humble and Jazzy Docker
 images (logs in `test/out/`).
 
-## Terms
+## License
 
-Confidential. See [NOTICE](NOTICE).
+Copyright 2026 Feather Robotics Inc. Licensed under the [Apache License 2.0](LICENSE).
