@@ -1,0 +1,861 @@
+<!-- Generated from the Feather robot model, hardware v0.6.0. -->
+<robot name="feather">
+  <material name="silver">
+    <color rgba="0.700 0.700 0.700 1.000" />
+  </material>
+  <link name="world" />
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.00044491861790649424 0.09184363955849519 0.17086769202273996" rpy="0 0 0" />
+      <mass value="50" />
+      <inertia ixx="1.548198" iyy="1.33961" izz="1.875394" ixy="-0.018153" iyz="-0.174091" ixz="-0.007202" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/base_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/base_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="steering_link_center_1">
+    <inertial>
+      <origin xyz="0.005859927008899658 -0.0004428236120809226 -0.04863005709400049" rpy="0 0 0" />
+      <mass value="1.03547" />
+      <inertia ixx="0.00213" iyy="0.002299" izz="0.00135" ixy="-1e-06" iyz="7e-06" ixz="0.000291" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0 -0.191243 -0.1621" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/steering_link_center_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.0 -0.191243 -0.1621" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/steering_link_center_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="steering_link_right_1">
+    <inertial>
+      <origin xyz="0.005857295803850554 -0.00044265822902049556 -0.048633855768977274" rpy="0 0 0" />
+      <mass value="1.03547" />
+      <inertia ixx="0.00213" iyy="0.002299" izz="0.00135" ixy="-1e-06" iyz="7e-06" ixz="0.000291" />
+    </inertial>
+    <visual>
+      <origin xyz="0.1745 0.111 -0.1621" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/steering_link_right_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.1745 0.111 -0.1621" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/steering_link_right_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="steering_link_left_1">
+    <inertial>
+      <origin xyz="-0.009061943340055195 0.0004094669742526341 -0.05693049025137273" rpy="0 0 0" />
+      <mass value="1.03547" />
+      <inertia ixx="0.001023" iyy="0.001107" izz="0.000577" ixy="0.0" iyz="-2e-06" ixz="-0.000178" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.1745 0.111 -0.1621" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/steering_link_left_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.1745 0.111 -0.1621" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/steering_link_left_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_link_center_1">
+    <inertial>
+      <origin xyz="0.031254155383461296 2.189672668351239e-06 -2.0653088184316437e-06" rpy="0 0 0" />
+      <mass value="0.2078" />
+      <inertia ixx="0.000495" iyy="0.000277" izz="0.000277" ixy="0.0" iyz="-0.0" ixz="-0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="0.03385 -0.191243 -0.05975" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/wheel_link_center_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.03385 -0.191243 -0.05975" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/wheel_link_center_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_link_left_1">
+    <inertial>
+      <origin xyz="-0.03125415538346135 -2.323751899915849e-06 -2.0653088184316437e-06" rpy="0 0 0" />
+      <mass value="0.2078" />
+      <inertia ixx="0.000495" iyy="0.000277" izz="0.000277" ixy="0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.20835 0.111 -0.05975" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/wheel_link_left_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.20835 0.111 -0.05975" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/wheel_link_left_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_link_right_1">
+    <inertial>
+      <origin xyz="0.03125415538346185 2.323751899582782e-06 -2.0653088204161674e-06" rpy="0 0 0" />
+      <mass value="0.2078" />
+      <inertia ixx="0.000495" iyy="0.000277" izz="0.000277" ixy="0.0" iyz="-0.0" ixz="-0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="0.20835 0.111 -0.05975" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/wheel_link_right_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.20835 0.111 -0.05975" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/wheel_link_right_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="column_inner_link_1">
+    <inertial>
+      <origin xyz="-9.005588818094854e-05 -0.060819898575863555 0.33452132547102104" rpy="0 0 0" />
+      <mass value="9.40686" />
+      <inertia ixx="0.398883" iyy="0.394689" izz="0.018305" ixy="1.9e-05" iyz="-0.013679" ixz="-0.000123" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0 -0.051 -0.0498" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/column_inner_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.0 -0.051 -0.0498" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/column_inner_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="column_outer_link_1">
+    <inertial>
+      <origin xyz="0.00016169799164209982 -0.012217732330248594 0.336457690667185" rpy="0 0 0" />
+      <mass value="9.69314" />
+      <inertia ixx="8.038085" iyy="7.407083" izz="1.517992" ixy="0.002182" iyz="-1.052725" ixz="-0.001544" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0 -0.06125 -1.0356" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/column_outer_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.0 -0.06125 -1.0356" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/column_outer_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="neck_base_link_1">
+    <inertial>
+      <origin xyz="-0.041606698332941686 0.00798176408035732 -0.003515648391757775" rpy="0 0 0" />
+      <mass value="0.298" />
+      <inertia ixx="0.000113" iyy="0.000138" izz="0.000138" ixy="0.0" iyz="-1e-06" ixz="-1e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0415 0.1073 -1.70445" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/neck_base_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.0415 0.1073 -1.70445" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/neck_base_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="neck_link_1">
+    <inertial>
+      <origin xyz="0.0007166972303816709 0.0004510689387200034 0.028236049535640184" rpy="0 0 0" />
+      <mass value="0.30001" />
+      <inertia ixx="0.000579" iyy="0.000613" izz="0.000688" ixy="0.0" iyz="1.7e-05" ixz="-6e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0 0.0998 -1.71645" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/neck_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.0 0.0998 -1.71645" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/neck_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="head_link_1">
+    <inertial>
+      <origin xyz="0.023052869739274784 5.872895368755349e-06 0.04843811065777315" rpy="0 0 0" />
+      <mass value="0.54" />
+      <inertia ixx="0.001058" iyy="0.005319" izz="0.004902" ixy="-0.0" iyz="0.0" ixz="-4.7e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0235 0.0998 -1.75325" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/head_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.0235 0.0998 -1.75325" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/head_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm_base_link_1">
+    <inertial>
+      <origin xyz="0.021133368030811922 -0.0687263523031501 0.05183252290584761" rpy="0 0 0" />
+      <mass value="2.28792" />
+      <inertia ixx="0.005568" iyy="0.003646" izz="0.003478" ixy="-8e-06" iyz="1.8e-05" ixz="-1.7e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0796 -0.068228 -1.528597" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_arm_base_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.0796 -0.068228 -1.528597" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_arm_base_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_shoulder_pitch_link_1">
+    <inertial>
+      <origin xyz="0.07516339954602479 0.0012038349887536367 0.0026295482618563515" rpy="0 0 0" />
+      <mass value="3.04903" />
+      <inertia ixx="0.00498" iyy="0.00884" izz="0.00738" ixy="-3.7e-05" iyz="7.4e-05" ixz="8.1e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.1204 -0.0 -1.58095" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_shoulder_pitch_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.1204 -0.0 -1.58095" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_shoulder_pitch_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_shoulder_yaw_link_1">
+    <inertial>
+      <origin xyz="-0.0003662600071401012 -0.025327799747330806 -0.0740558667309037" rpy="0 0 0" />
+      <mass value="2.23911" />
+      <inertia ixx="0.009721" iyy="0.008513" izz="0.004901" ixy="0.0" iyz="-4.4e-05" ixz="-4e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.2164 -0.0266 -1.5811" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_shoulder_yaw_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.2164 -0.0266 -1.5811" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_shoulder_yaw_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_upper_arm_link_1">
+    <inertial>
+      <origin xyz="0.0006786951079447434 -0.015067619996549673 -0.1728284789958694" rpy="0 0 0" />
+      <mass value="2.08644" />
+      <inertia ixx="0.066698" iyy="0.062684" izz="0.012581" ixy="9.8e-05" iyz="-0.009177" ixz="0.000378" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.2164 -0.000748 -1.448452" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_upper_arm_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.2164 -0.000748 -1.448452" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_upper_arm_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_elbow_link_1">
+    <inertial>
+      <origin xyz="0.01738887806320566 0.00047409078467199744 -0.05865677372538469" rpy="0 0 0" />
+      <mass value="1.12241" />
+      <inertia ixx="0.00294" iyy="0.003527" izz="0.001769" ixy="-3e-06" iyz="1.5e-05" ixz="0.000271" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.1944 0.043566 -1.158161" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_elbow_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.1944 0.043566 -1.158161" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_elbow_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_forearm_link_1">
+    <inertial>
+      <origin xyz="0.0008276220031949999 0.0008944139374642973 -0.14147371485797133" rpy="0 0 0" />
+      <mass value="1.50012" />
+      <inertia ixx="0.04085" iyy="0.041527" izz="0.009513" ixy="-7e-06" iyz="0.000166" ixz="0.000566" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.2153 0.042929 -1.045163" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_forearm_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.2153 0.042929 -1.045163" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_forearm_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wrist_yaw_link_1">
+    <inertial>
+      <origin xyz="-0.03151867934998523 0.0030523194702684817 -1.040586183420622e-05" rpy="0 0 0" />
+      <mass value="0.45385" />
+      <inertia ixx="0.00053" iyy="0.000518" izz="0.000539" ixy="3e-06" iyz="0.0" ixz="2e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.247763 0.041086 -0.72624" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_wrist_yaw_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.247763 0.041086 -0.72624" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_wrist_yaw_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wrist_pitch_link_1">
+    <inertial>
+      <origin xyz="0.0006124894829923344 0.023895642025676386 -0.09403967633480637" rpy="0 0 0" />
+      <mass value="0.750" />
+      <inertia ixx="0.001448" iyy="0.001524" izz="0.000923" ixy="0.0" iyz="5.2e-05" ixz="-5e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.216213 0.064984 -0.725928" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_wrist_pitch_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.216213 0.064984 -0.725928" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_wrist_pitch_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_gripper_tip_L_link_1">
+    <inertial>
+      <origin xyz="-0.022839304625896784 0.02484297279703368 -0.027704758660116457" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.000481" iyy="0.000519" izz="0.000383" ixy="-7.7e-05" iyz="0.000109" ixz="0.000103" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.267918 0.07298 -0.60097" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_gripper_tip_L_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.267918 0.07298 -0.60097" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_gripper_tip_L_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_gripper_tip_R_link_1">
+    <inertial>
+      <origin xyz="0.023151942232229966 -0.024529897177430947 -0.027724412477379556" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.000483" iyy="0.000522" izz="0.000378" ixy="-7.5e-05" iyz="-0.000108" ixz="-0.000103" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.16592 0.007978 -0.600762" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/left_gripper_tip_R_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="-0.16592 0.007978 -0.600762" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/left_gripper_tip_R_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_arm_base_link_1">
+    <inertial>
+      <origin xyz="-0.021133406672580415 0.06772957129297832 0.05183283271110195" rpy="0 0 0" />
+      <mass value="2.28792" />
+      <inertia ixx="0.005568" iyy="0.003646" izz="0.003478" ixy="8e-06" iyz="1.8e-05" ixz="1.7e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0796 0.068228 -1.528597" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_arm_base_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.0796 0.068228 -1.528597" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_arm_base_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_shoulder_pitch_link_1">
+    <inertial>
+      <origin xyz="-0.0751634092184693 0.0012038249918458113 0.0026295438102788005" rpy="0 0 0" />
+      <mass value="3.04903" />
+      <inertia ixx="0.00498" iyy="0.00884" izz="0.00738" ixy="3.7e-05" iyz="7.4e-05" ixz="-8.1e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0.1204 -0.0 -1.58095" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_shoulder_pitch_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.1204 -0.0 -1.58095" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_shoulder_pitch_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_shoulder_yaw_link_1">
+    <inertial>
+      <origin xyz="-0.00036625773874138234 -0.02532779999702364 -0.07405586633489758" rpy="0 0 0" />
+      <mass value="2.23911" />
+      <inertia ixx="0.009721" iyy="0.008513" izz="0.004901" ixy="0.0" iyz="-4.4e-05" ixz="-4e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0.2164 -0.0266 -1.5811" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_shoulder_yaw_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.2164 -0.0266 -1.5811" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_shoulder_yaw_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_upper_arm_link_1">
+    <inertial>
+      <origin xyz="-0.0006786390555617305 -0.015067729127294748 -0.17282859366635495" rpy="0 0 0" />
+      <mass value="2.08644" />
+      <inertia ixx="0.066698" iyy="0.062684" izz="0.012581" ixy="-9.8e-05" iyz="-0.009177" ixz="-0.000378" />
+    </inertial>
+    <visual>
+      <origin xyz="0.2164 -0.000748 -1.448452" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_upper_arm_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.2164 -0.000748 -1.448452" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_upper_arm_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_elbow_link_1">
+    <inertial>
+      <origin xyz="-0.017388812088851235 0.00047411491781980397 -0.05865708522722146" rpy="0 0 0" />
+      <mass value="1.12241" />
+      <inertia ixx="0.00294" iyy="0.003527" izz="0.001769" ixy="3e-06" iyz="1.5e-05" ixz="-0.000271" />
+    </inertial>
+    <visual>
+      <origin xyz="0.1944 0.043566 -1.158161" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_elbow_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.1944 0.043566 -1.158161" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_elbow_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_forearm_link_1">
+    <inertial>
+      <origin xyz="-0.002555858105027009 0.0008703823501725397 -0.16298452965948151" rpy="0 0 0" />
+      <mass value="1.50012" />
+      <inertia ixx="0.012314" iyy="0.012473" izz="0.001962" ixy="-3e-06" iyz="7.3e-05" ixz="-0.000303" />
+    </inertial>
+    <visual>
+      <origin xyz="0.2153 0.042929 -1.045163" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_forearm_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.2153 0.042929 -1.045163" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_forearm_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_wrist_yaw_link_1">
+    <inertial>
+      <origin xyz="-0.03158032065006841 -0.0030539907201531102 0.0003106706436497575" rpy="0 0 0" />
+      <mass value="0.45385" />
+      <inertia ixx="0.00053" iyy="0.000518" izz="0.000539" ixy="3e-06" iyz="-0.0" ixz="-2e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0.184664 0.041174 -0.725884" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_wrist_yaw_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.184664 0.041174 -0.725884" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_wrist_yaw_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_wrist_pitch_link_1">
+    <inertial>
+      <origin xyz="-0.000612489483055173 -0.022833750238656365 -0.09430315896076857" rpy="0 0 0" />
+      <mass value="0.75" />
+      <inertia ixx="0.001448" iyy="0.001525" izz="0.000922" ixy="0.0" iyz="-4.5e-05" ixz="5e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0.216213 0.017276 -0.726197" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_wrist_pitch_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.216213 0.017276 -0.726197" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_wrist_pitch_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_gripper_tip_L_link_1">
+    <inertial>
+      <origin xyz="-0.023151942232298967 0.02484091354760619 -0.02744590394665536" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.000483" iyy="0.000519" izz="0.000381" ixy="-7.6e-05" iyz="0.00011" ixz="0.000102" />
+    </inertial>
+    <visual>
+      <origin xyz="0.16592 0.072867 -0.600396" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_gripper_tip_L_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.16592 0.072867 -0.600396" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_gripper_tip_L_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_gripper_tip_R_link_1">
+    <inertial>
+      <origin xyz="0.0228393046258282 -0.02452851694099974 -0.027983036319513932" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.000481" iyy="0.000522" izz="0.00038" ixy="-7.6e-05" iyz="-0.000107" ixz="-0.000104" />
+    </inertial>
+    <visual>
+      <origin xyz="0.267918 0.007872 -0.601337" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/visual/right_gripper_tip_R_link_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin xyz="0.267918 0.007872 -0.601337" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://feather_description/meshes/collision/right_gripper_tip_R_link_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="world_to_base" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 1.570796326794897" />
+    <parent link="world" />
+    <child link="base_link" />
+  </joint>
+  <joint name="BwC" type="revolute">
+    <origin xyz="0.0 0.191243 0.1621" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="steering_link_center_1" />
+    <axis xyz="0.0 -0.0 -1.0" />
+    <limit upper="1.745329" lower="-1.745329" effort="100" velocity="100" />
+  </joint>
+  <joint name="BwR" type="revolute">
+    <origin xyz="-0.1745 -0.111 0.1621" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="steering_link_right_1" />
+    <axis xyz="-0.0 0.0 1.0" />
+    <limit upper="1.745329" lower="-1.745329" effort="100" velocity="100" />
+  </joint>
+  <joint name="BwL" type="revolute">
+    <origin xyz="0.1745 -0.111 0.1621" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="steering_link_left_1" />
+    <axis xyz="-0.0 0.0 -1.0" />
+    <limit upper="1.745329" lower="-1.745329" effort="100" velocity="100" />
+  </joint>
+  <joint name="BpC" type="continuous">
+    <origin xyz="-0.03385 0.0 -0.10235" rpy="0 0 0" />
+    <parent link="steering_link_center_1" />
+    <child link="wheel_link_center_1" />
+    <axis xyz="1.0 -0.0 0.0" />
+    <limit effort="100" velocity="100" />
+  </joint>
+  <joint name="BpL" type="continuous">
+    <origin xyz="0.03385 0.0 -0.10235" rpy="0 0 0" />
+    <parent link="steering_link_left_1" />
+    <child link="wheel_link_left_1" />
+    <axis xyz="-1.0 0.0 0.0" />
+    <limit effort="100" velocity="100" />
+  </joint>
+  <joint name="BpR" type="continuous">
+    <origin xyz="-0.03385 0.0 -0.10235" rpy="0 0 0" />
+    <parent link="steering_link_right_1" />
+    <child link="wheel_link_right_1" />
+    <axis xyz="1.0 -0.0 0.0" />
+    <limit effort="100" velocity="100" />
+  </joint>
+  <joint name="C_B" type="fixed">
+    <origin xyz="0.0 0.051 0.0498" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="column_inner_link_1" />
+  </joint>
+  <joint name="TvC" type="prismatic">
+    <origin xyz="0.0 0.01025 0.9858" rpy="0 0 0" />
+    <parent link="column_inner_link_1" />
+    <child link="column_outer_link_1" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit upper="-0.0252" lower="-0.6252" effort="100" velocity="100" />
+  </joint>
+  <joint name="N_T" type="fixed">
+    <origin xyz="0.0415 -0.16855 0.66885" rpy="0 0 0" />
+    <parent link="column_outer_link_1" />
+    <child link="neck_base_link_1" />
+  </joint>
+  <joint name="NwC" type="revolute">
+    <origin xyz="-0.0415 0.0075 0.012" rpy="0 0 0" />
+    <parent link="neck_base_link_1" />
+    <child link="neck_link_1" />
+    <axis xyz="-0.0 0.0 1.0" />
+    <limit upper="1.658063" lower="-1.658063" effort="100" velocity="100" />
+  </joint>
+  <joint name="NpC" type="revolute">
+    <origin xyz="-0.0235 0.0 0.0368" rpy="1.5707963 0 0" />
+    <parent link="neck_link_1" />
+    <child link="head_link_1" />
+    <axis xyz="1.0 -0.0 0.0" />
+    <limit upper="0.087266" lower="-2.181662" effort="100" velocity="100" />
+  </joint>
+  <joint name="LA_T" type="fixed">
+    <origin xyz="0.0796 0.006978 0.492997" rpy="0 0 0" />
+    <parent link="column_outer_link_1" />
+    <child link="left_arm_base_link_1" />
+  </joint>
+  <joint name="SpL" type="revolute">
+    <origin xyz="0.0408 -0.068228 0.052353" rpy="0 0 0" />
+    <parent link="left_arm_base_link_1" />
+    <child link="left_shoulder_pitch_link_1" />
+    <axis xyz="-1.0 0.0 0.0" />
+    <limit upper="3.147236123" lower="-1.041554082" effort="100" velocity="100" />
+  </joint>
+  <joint name="SrL" type="revolute">
+    <origin xyz="0.096 0.0266 0.00015" rpy="0 0 0" />
+    <parent link="left_shoulder_pitch_link_1" />
+    <child link="left_shoulder_yaw_link_1" />
+    <axis xyz="0.0 -0.999984 -0.005643" />
+    <limit upper="3.455751919" lower="-0.3141592654" effort="100" velocity="100" />
+  </joint>
+  <joint name="SwL" type="revolute">
+    <origin xyz="0.0 -0.025852 -0.132648" rpy="0 0 0" />
+    <parent link="left_shoulder_yaw_link_1" />
+    <child link="left_upper_arm_link_1" />
+    <axis xyz="-0.0 -0.005643 0.999984" />
+    <limit upper="1.954768762" lower="-1.954768762" effort="100" velocity="100" />
+  </joint>
+  <joint name="EpL" type="revolute">
+    <origin xyz="-0.022 -0.044314 -0.290291" rpy="0 0 0" />
+    <parent link="left_upper_arm_link_1" />
+    <child link="left_elbow_link_1" />
+    <axis xyz="1.0 -0.0 -0.0" />
+    <limit upper="0.4730016806" lower="-2.843122153" effort="100" velocity="100" />
+  </joint>
+  <joint name="WwL" type="revolute">
+    <origin xyz="0.0209 0.000637 -0.112998" rpy="0 0 0" />
+    <parent link="left_elbow_link_1" />
+    <child link="left_forearm_link_1" />
+    <axis xyz="0.0 -0.005638 0.999984" />
+    <limit upper="2.444473942" lower="-2.442445171" effort="100" velocity="100" />
+  </joint>
+  <joint name="WpL" type="revolute">
+    <origin xyz="0.032463 0.001843 -0.318923" rpy="0 0 0" />
+    <parent link="left_forearm_link_1" />
+    <child link="left_wrist_yaw_link_1" />
+    <axis xyz="0.999984 -0.000032 0.005638" />
+    <limit upper="0.9590607723" lower="-0.9608958309" effort="100" velocity="100" />
+  </joint>
+  <joint name="WrL" type="revolute">
+    <origin xyz="-0.03155 -0.023898 -0.000312" rpy="0 0 0" />
+    <parent link="left_wrist_yaw_link_1" />
+    <child link="left_wrist_pitch_link_1" />
+    <axis xyz="0.0 0.999984 0.005638" />
+    <limit upper="1.745329252" lower="-1.047197551" effort="100" velocity="100" />
+  </joint>
+  <joint name="LGvL" type="prismatic">
+    <origin xyz="0.051705 -0.007996 -0.124958" rpy="0 0 0" />
+    <parent link="left_wrist_pitch_link_1" />
+    <child link="left_gripper_tip_L_link_1" />
+    <axis xyz="0.999984 -3.2e-05 0.005638" />
+    <limit upper="0.0" lower="-0.03073" effort="100" velocity="100" />
+  </joint>
+  <joint name="LGvR" type="prismatic">
+    <origin xyz="-0.050293 0.057006 -0.125166" rpy="0 0 0" />
+    <parent link="left_wrist_pitch_link_1" />
+    <child link="left_gripper_tip_R_link_1" />
+    <axis xyz="-0.999984 3.2e-05 -0.005638" />
+    <limit upper="0.0" lower="-0.03073" effort="100" velocity="100" />
+  </joint>
+  <joint name="RA_T" type="fixed">
+    <origin xyz="-0.0796 -0.129478 0.492997" rpy="0 0 0" />
+    <parent link="column_outer_link_1" />
+    <child link="right_arm_base_link_1" />
+  </joint>
+  <joint name="SpR" type="revolute">
+    <origin xyz="-0.0408 0.068228 0.052353" rpy="0 0 0" />
+    <parent link="right_arm_base_link_1" />
+    <child link="right_shoulder_pitch_link_1" />
+    <axis xyz="1.0 -0.0 -0.0" />
+    <limit upper="1.041554082" lower="-3.147236123" effort="100" velocity="100" />
+  </joint>
+  <joint name="SrR" type="revolute">
+    <origin xyz="-0.096 0.0266 0.00015" rpy="0 0 0" />
+    <parent link="right_shoulder_pitch_link_1" />
+    <child link="right_shoulder_yaw_link_1" />
+    <axis xyz="0.0 -0.999984 -0.005643" />
+    <limit upper="0.3141592654" lower="-3.455751919" effort="100" velocity="100" />
+  </joint>
+  <joint name="SwR" type="revolute">
+    <origin xyz="0.0 -0.025852 -0.132648" rpy="0 0 0" />
+    <parent link="right_shoulder_yaw_link_1" />
+    <child link="right_upper_arm_link_1" />
+    <axis xyz="0.0 -0.005643 0.999984" />
+    <limit upper="1.954768762" lower="-1.954768762" effort="100" velocity="100" />
+  </joint>
+  <joint name="EpR" type="revolute">
+    <origin xyz="0.022 -0.044314 -0.290291" rpy="0 0 0" />
+    <parent link="right_upper_arm_link_1" />
+    <child link="right_elbow_link_1" />
+    <axis xyz="-1.0 0.0 0.0" />
+    <limit upper="2.843122153" lower="-0.4730016806" effort="100" velocity="100" />
+  </joint>
+  <joint name="WwR" type="revolute">
+    <origin xyz="-0.0209 0.000637 -0.112998" rpy="0 0 0" />
+    <parent link="right_elbow_link_1" />
+    <child link="right_forearm_link_1" />
+    <axis xyz="0.0 -0.005638 0.999984" />
+    <limit upper="2.444473942" lower="-2.442445171" effort="100" velocity="100" />
+  </joint>
+  <joint name="WpR" type="revolute">
+    <origin xyz="0.030636 0.001755 -0.319279" rpy="0 0 0" />
+    <parent link="right_forearm_link_1" />
+    <child link="right_wrist_yaw_link_1" />
+    <axis xyz="-0.999984 -0.000032 0.005638" />
+    <limit upper="0.9590607723" lower="-0.9608958309" effort="100" velocity="100" />
+  </joint>
+  <joint name="WrR" type="revolute">
+    <origin xyz="-0.031549 0.023898 0.000313" rpy="0 0 0" />
+    <parent link="right_wrist_yaw_link_1" />
+    <child link="right_wrist_pitch_link_1" />
+    <axis xyz="-0.0 -0.999984 -0.005638" />
+    <limit upper="1.745329252" lower="-1.047197551" effort="100" velocity="100" />
+  </joint>
+  <joint name="RGvL" type="prismatic">
+    <origin xyz="0.050293 -0.055591 -0.125801" rpy="0 0 0" />
+    <parent link="right_wrist_pitch_link_1" />
+    <child link="right_gripper_tip_L_link_1" />
+    <axis xyz="0.999984 3.2e-05 -0.005638" />
+    <limit upper="0.0" lower="-0.03073" effort="100" velocity="100" />
+  </joint>
+  <joint name="RGvR" type="prismatic">
+    <origin xyz="-0.051705 0.009404 -0.12486" rpy="0 0 0" />
+    <parent link="right_wrist_pitch_link_1" />
+    <child link="right_gripper_tip_R_link_1" />
+    <axis xyz="-0.999984 -3.2e-05 0.005638" />
+    <limit upper="0.0" lower="-0.03073" effort="100" velocity="100" />
+  </joint>
+</robot>
