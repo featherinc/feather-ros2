@@ -7,7 +7,7 @@
   <description>URDF and meshes of the Feather robot (v0.6.0).</description>
   <maintainer email="aaron@feather.dev">Aaron Rhim</maintainer>
   <maintainer email="jessica@feather.dev">Jessica Lao</maintainer>
-  <license>Proprietary</license>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
