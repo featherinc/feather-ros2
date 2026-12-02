@@ -1,7 +1,8 @@
 #!/bin/bash
 # Builds both packages and runs their checks in clean official ROS images, one per distro:
 #   colcon build, the launch test (the demo headless: controllers up, a goal planned and executed per arm),
-#   and the demo with RViz under Xvfb (its MotionPlanning panel connects to move_group).
+#   view_robot under Xvfb (the sliders publish the joints), and the demo with RViz under Xvfb (its MotionPlanning panel
+#   connects to move_group).
 # Needs Docker. Usage: ./test.sh [humble] [jazzy]   (default: both). Logs go to test/out/.
 set -eu
 repo=$(cd "$(dirname "$0")" && pwd)

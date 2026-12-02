@@ -151,8 +151,8 @@ colcon test --packages-select feather_moveit_config && colcon test-result --verb
 ```
 
 starts the demo without a window and plans and executes a goal for each arm, the torso and the head. `./test.sh`
-runs the build, that test and the demo with RViz in clean official Humble and Jazzy Docker images (logs in
-`test/out/`).
+runs the build, that test, `view_robot.launch.py` and the demo with RViz in clean official Humble and Jazzy Docker
+images (logs in `test/out/`).
 
 ## Terms
 
